@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김지원 포트폴리오</title>
+<meta name="claude:search" content="데이터 엔지니어 개인 포트폴리오. 몽환적인 청보라 밤하늘과 빛나는 성 배경, 유리 카드와 반짝이 입자 위에 데이터 수집부터 BigQuery 가공, 대시보드까지의 흐름을 그대로 설명한다. 파이프라인 단계를 누르면 단계별 체험이 바뀌고, 정합성 동률 고정 체험과 캠페인 이름 변경 등록 프로그램 체험판을 직접 실행할 수 있는 이력 사이트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f7f2ff;--soft:#d9d0f3;--dim:#b9b0dd;--pink:#ffc6e5;--gold:#ffe2a8;--line:rgba(255,255,255,.28);--glass:rgba(255,255,255,.1);
+--holo:linear-gradient(100deg,#ffffff 0%,#ffd1ec 35%,#dccbff 65%,#c4e4ff 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:var(--ink);font:300 16.5px/1.75 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;
+ background:linear-gradient(180deg,#4b5493 0%,#575a9b 30%,#6a5f9f 65%,#7a64a0 100%) fixed,#4b5493}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:radial-gradient(38vw 30vw at 85% 18%,#ffd6ec44,transparent 70%),radial-gradient(40vw 34vw at 8% 70%,#c9b6ff40,transparent 70%),radial-gradient(30vw 26vw at 60% 95%,#ffe2a833,transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#dust{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+h1,h2,h3{font-family:"Gowun Batang",serif;font-weight:700;margin:0;line-height:1.2;color:var(--ink)}
+h1{font-size:clamp(34px,4.8vw,52px);text-shadow:0 0 28px #ffd6ec66}
+h2{font-size:clamp(27px,3.4vw,38px);text-shadow:0 0 22px #ffd6ec44}
+h3{font-size:20px}
+p{margin:0}
+button{font:inherit;color:inherit}
+a{color:inherit}
+.en{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;color:var(--pink);letter-spacing:.02em}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,6vw,92px)}
+.glass{background:var(--glass);backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);border:1px solid var(--line);border-radius:24px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 46px -28px #1a1440}
+.holo{background:var(--holo);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #ffd6ec55)}
+
+nav.top{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .3s}
+nav.top.on{background:rgba(64,66,128,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:18px;padding-block:12px}
+nav.top b{font-family:"Gowun Batang",serif;font-size:18px;white-space:nowrap}
+.scroll{overflow-x:auto;display:flex;gap:2px;margin-left:auto;scrollbar-width:none}
+.scroll a{flex:none;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:99px;color:var(--soft)}
+.scroll a:hover,.scroll a:focus-visible{background:rgba(255,255,255,.16);color:#fff;outline:none}
+
+/* 첫 화면 */
+.hero{position:relative;isolation:isolate;min-height:min(100vh,900px);display:flex;align-items:center;overflow:hidden;padding-top:70px;background:linear-gradient(180deg,#56609e,#5d5f9f 60%,#4b5493)}
+.hero img.bg{position:absolute;top:0;right:0;width:60%;height:100%;object-fit:cover;object-position:72% 40%;z-index:0;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%);mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#4b5493 0%,transparent 18%)}
+.hero .wrap{width:100%;position:relative;z-index:2}
+.hero .pill{background:rgba(58,56,118,.42)}
+.hero .box{max-width:600px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid var(--line)}
+.hero .lead{color:var(--soft);font-size:17px;margin-top:18px;max-width:34em}
+.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.pill{padding:16px 12px;text-align:center}
+.pill b{display:block;font-family:"Gowun Batang",serif;font-size:clamp(20px,2.1vw,26px);white-space:nowrap;line-height:1.15}
+.pill small{display:block;font-size:13px;color:var(--soft);margin-top:4px;line-height:1.4}
+.credit{position:absolute;right:16px;bottom:10px;font-size:12px;color:#ffffffaa}
+
+.head{display:grid;gap:8px;margin-bottom:28px;max-width:780px}
+.head p{color:var(--soft)}
+.note{font-size:13.5px;color:var(--dim);margin-top:10px}
+
+/* 파이프라인 */
+.flow{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:30px 10px 8px}
+.flow svg.links{position:absolute;left:0;right:0;top:58px;width:100%;height:24px;pointer-events:none}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;border:0;background:none;cursor:pointer;padding:0 4px}
+.node .orb{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff 0 12%,#ffd6ec 34%,#cbb8ff 70%,#9fbfff);box-shadow:0 0 0 6px rgba(255,255,255,.12),0 0 30px 6px #ffc6e588;transition:transform .2s,box-shadow .2s}
+.node .orb svg{width:28px;height:28px;stroke:#4a3f7a;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.node > span:last-child{display:grid;gap:2px}
+.node b{font-family:"Gowun Batang",serif;font-size:16.5px}
+.node small{font-size:13px;color:var(--soft);line-height:1.4}
+.node[aria-pressed=true] .orb{transform:scale(1.12);box-shadow:0 0 0 6px rgba(255,255,255,.3),0 0 46px 14px #ffc6e5}
+.node:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:16px}
+.detail{margin-top:22px;padding:24px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.detail h3{font-size:22px;margin-bottom:6px}
+.detail p{color:var(--soft)}
+.detail ul{margin:0;padding-left:18px}
+.detail li{margin:4px 0}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.ba > div{padding:20px 22px}
+.ba .k{display:block;font-family:"Gowun Batang",serif;font-weight:700;font-size:25px;margin:2px 0 4px}
+.ba .then{color:var(--soft)}
+.ba .then .k{text-decoration:line-through;text-decoration-color:#ffc6e5aa;color:var(--dim)}
+.ba .now{background:linear-gradient(135deg,rgba(255,198,229,.28),rgba(196,228,255,.22))}
+
+/* 데모 */
+.demo{margin-top:20px;padding:24px}
+.dh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tag{font-size:12.5px;font-weight:500;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid var(--line);color:var(--pink)}
+.btn{border:0;cursor:pointer;min-height:46px;padding:11px 24px;border-radius:99px;font-weight:500;color:#3a2f6e;background:var(--holo);box-shadow:0 0 24px -4px #ffc6e5,inset 0 1px 0 #fff}
+.btn.ghost{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.tables{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.tb{padding:16px;border-radius:18px;background:rgba(30,28,80,.25);border:1px solid var(--line)}
+.tb b{font-weight:500}
+.rowsbox{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0;min-height:64px;align-content:flex-start}
+.rowsbox i{width:18px;height:10px;border-radius:3px;background:var(--holo);box-shadow:0 0 6px #ffc6e588}
+.tb.bad .rowsbox i{background:#c7bfe3;box-shadow:none}
+.tb .cnt{font-family:"Gowun Batang",serif;font-weight:700;font-size:28px}
+.tb.bad .cnt{color:var(--dim)}
+.say{margin-top:14px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid var(--line);font-size:15.5px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--soft);font-size:13.5px}
+tr.miss td{background:rgba(255,150,200,.18)}
+tr.ok td:last-child{color:#bff0d6}
+.why{display:block;font-size:12.5px;color:var(--pink);font-weight:500}
+.tbl{overflow-x:auto}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.seg button{cursor:pointer;min-height:44px;padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.08)}
+.seg button[aria-pressed=true]{background:#fff;color:#3a2f6e}
+.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.funnel{display:grid;gap:8px;margin-top:16px}
+.fr{display:grid;grid-template-columns:5.4em minmax(0,1fr) 6.4em;gap:10px;align-items:center;font-size:15px}
+.fr i{display:block;height:18px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.fr i b{display:block;height:100%;border-radius:9px;background:var(--holo);box-shadow:0 0 12px #ffc6e588;transition:width .6s}
+.fr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.kpi{padding:12px;text-align:center;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.kpi b{display:block;font-family:"Gowun Batang",serif;font-size:23px}
+.kpi small{font-size:13px;color:var(--soft)}
+
+/* 사례 */
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.case{padding:26px}
+.case h3{margin:6px 0 16px;font-size:22px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14.5px;margin:8px 0}
+.bar i{display:block;height:14px;border-radius:7px;background:rgba(255,255,255,.1);overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:7px}
+.bar span:last-child{font-family:"Gowun Batang",serif;font-weight:700;font-size:17px;text-align:right}
+.trail{display:grid;gap:8px;margin-top:14px;font-size:15px}
+.trail div{display:grid;grid-template-columns:3em minmax(0,1fr);gap:8px}
+.trail em{font-style:normal;font-weight:700;color:var(--pink)}
+.more{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.more span{font-size:14px;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.num{padding:18px;text-align:center}
+.num b{display:block;font-family:"Gowun Batang",serif;font-size:29px;line-height:1.15;white-space:nowrap}
+.num small{display:block;font-size:13.5px;color:var(--soft);margin-top:6px;line-height:1.45}
+.errs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.err{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:14.5px}
+.err b{display:block;font-weight:500}
+.err span{color:var(--soft)}
+
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tool{padding:24px;display:flex;flex-direction:column;gap:8px}
+.tool .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid var(--line);box-shadow:0 0 22px -4px #ffc6e5}
+.tool .ic svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tool p{font-size:15px;color:var(--soft)}
+.tool .res{margin-top:auto;padding-top:8px;font-weight:500;color:var(--pink)}
+
+.ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.steps{display:grid;gap:12px}
+.steps div{padding:16px 18px}
+.steps small{display:block;color:var(--soft);font-size:14px}
+
+.qa{display:grid;gap:12px}
+details{padding:4px 22px;border-radius:20px}
+summary{cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center;min-height:52px;padding:12px 0;font-weight:500;font-size:16.5px}
+summary::-webkit-details-marker{display:none}
+summary .en{font-size:22px}
+summary:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:10px}
+details p{padding:0 0 18px 32px;color:var(--soft)}
+
+.prev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pc{padding:24px}
+.pc p{font-size:15px;color:var(--soft);margin-top:6px}
+.pc b.k{display:block;font-family:"Gowun Batang",serif;font-size:23px;margin-top:10px}
+
+footer{text-align:center}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:99px;text-decoration:none;font-weight:500;background:rgba(255,255,255,.12);border:1px solid var(--line)}
+.links a:hover,.links a:focus-visible{background:#fff;color:#3a2f6e;outline:none}
+.links svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round}
+
+.tw{animation:tw 2.6s ease-in-out infinite}.tw.b{animation-delay:.9s}.tw.c{animation-delay:1.7s}
+@keyframes tw{0%,100%{opacity:.3}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.tw{animation:none}html{scroll-behavior:auto}.fr i b{transition:none}}
+@media(max-width:940px){
+ .flow{grid-template-columns:minmax(0,1fr);gap:14px;padding:6px 0}
+ .flow svg.links{display:none}
+ .node{flex-direction:row;text-align:left;gap:14px}
+ .node .orb{width:52px;height:52px;flex:none}
+ .node span{display:grid}
+ .detail,.ai{grid-template-columns:minmax(0,1fr)}
+ .tools,.errs{grid-template-columns:minmax(0,1fr)}
+ .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero img.bg{width:100%;-webkit-mask-image:linear-gradient(0deg,transparent 30%,#000 70%);mask-image:linear-gradient(0deg,transparent 30%,#000 70%)}
+ .hero{align-items:flex-end;padding-top:46vh}
+}
+@media(max-width:640px){
+ .cases,.prev,.ba,.tables{grid-template-columns:minmax(0,1fr)}
+ .pills,.kpis{grid-template-columns:minmax(0,1fr)}
+ .fr{grid-template-columns:4.6em minmax(0,1fr) 5.8em;font-size:14px}
+}
+/* v5 추가 */
+.br{display:block}
+.stepdemo{margin-top:20px;padding:24px;min-height:200px}
+.src3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.src3 pre{margin:0;padding:12px 14px;border-radius:14px;background:rgba(20,18,60,.35);border:1px solid var(--line);font:13px/1.55 ui-monospace,Consolas,monospace;color:#f1ecff;white-space:pre-wrap}
+.src3 b{display:block;font-size:14px;margin-bottom:6px;color:var(--pink)}
+.log{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(20,18,60,.4);border:1px solid var(--line);font:13.5px/1.7 ui-monospace,Consolas,monospace;min-height:150px;color:#efeaff}
+.log .ok{color:#bff0d6}.log .warn{color:var(--gold)}
+.sel{min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.1);color:var(--ink);font:inherit;font-size:16px}
+.sel option{color:#2a2550}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+.chain div{padding:12px 10px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.07);text-align:center;font-size:14.5px;transition:background .3s}
+.chain div small{display:block;font-size:12.5px;color:var(--soft);margin-top:4px}
+.chain div.done{background:rgba(191,240,214,.18);border-color:#bff0d6aa}
+.chain div.stale{background:rgba(255,150,200,.22);border-color:#ffc6e5}
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.method{padding:20px}
+.method .en{font-size:16px}
+.method h3{font-size:18.5px;margin:4px 0 8px}
+.method p{font-size:14.5px;color:var(--soft)}
+.method .k{display:block;margin-top:10px;font-weight:500;color:var(--pink);font-size:14.5px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:0 0 22px}
+.vs > div{padding:18px 20px}
+.vs ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.vs .them{color:var(--soft)}
+.runs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;min-height:34px}
+.runs span{padding:5px 12px;border-radius:99px;font-size:14px;border:1px solid var(--line);background:rgba(255,255,255,.08)}
+.runs span.x{background:rgba(255,198,229,.28)}.runs span.y{background:rgba(196,228,255,.25)}
+.toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:15px}
+.toggle input{width:20px;height:20px;accent-color:#ffc6e5}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px}
+.win{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(244,240,255,.96);color:#2a2550}
+.win .bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:linear-gradient(180deg,#fff,#e6e2f2);border-bottom:1px solid #cfc9e3;font-size:13px}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:#ffb3d1}.win .bar i+i{background:#ffe2a8}.win .bar i+i+i{background:#bfe3c9}
+.win .body{padding:14px;display:grid;gap:10px;font-size:14px}
+.win fieldset{border:1px solid #cfc9e3;border-radius:10px;padding:10px 12px;margin:0;display:grid;gap:8px}
+.win legend{font-size:13px;color:#6a6390;padding:0 4px}
+.win label{display:grid;grid-template-columns:7em minmax(0,1fr);align-items:center;gap:8px}
+.win input,.win select{min-height:40px;border:1px solid #c9c3df;border-radius:8px;padding:6px 10px;font:inherit;font-size:16px;background:#fff;color:#2a2550}
+.win button{min-height:40px;border:1px solid #b9b2d6;border-radius:8px;background:#fff;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px;color:#2a2550}
+.win button.pri{background:#6a5bd6;border-color:#6a5bd6;color:#fff}
+.win button:focus-visible,.win input:focus-visible,.win select:focus-visible{outline:2px solid #6a5bd6;outline-offset:1px}
+.win table{font-size:13px;color:#2a2550}
+.win th,.win td{border-bottom:1px solid #e2ddf0;padding:7px 6px;text-align:left}
+.win th{color:#6a6390}
+.win .msg{font-size:13px;color:#6a6390;min-height:20px}
+.effect{padding:18px}
+.effect table td,.effect table th{text-align:left}
+.effect td:last-child,.effect th:last-child{text-align:right}
+.qa details p{white-space:normal}
+@media(max-width:940px){.methods{grid-template-columns:minmax(0,1fr)}.app{grid-template-columns:minmax(0,1fr)}.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.src3,.vs{grid-template-columns:minmax(0,1fr)}.win label{grid-template-columns:minmax(0,1fr)}}
+
+
+button.tbtn{text-align:left;cursor:pointer;font:inherit;color:inherit;transition:transform .2s,box-shadow .2s}
+button.tbtn .tt{font-family:"Gowun Batang",serif;font-weight:700;font-size:20px;line-height:1.3}
+button.tbtn .td{font-size:15px;color:var(--soft)}
+button.tbtn .go{font-size:13.5px;color:var(--dim)}
+button.tbtn:hover{transform:translateY(-3px)}
+button.tbtn[aria-pressed=true]{box-shadow:0 0 0 2px #ffc6e5,0 0 34px -4px #ffc6e5,inset 0 1px 0 rgba(255,255,255,.35)}
+button.tbtn[aria-pressed=true] .go{color:var(--pink)}
+button.tbtn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.win select.mt{min-height:36px;font-size:15px;padding:4px 8px}
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-src" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="4" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15l6-6M10 6l1-1a4 4 0 0 1 6 6l-1 1M14 18l-1 1a4 4 0 0 1-6-6l1-1"/></symbol>
+ <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></symbol>
+ <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+</defs></svg>
+
+<nav class="top" id="nav" aria-label="목차">
+ <div class="wrap">
+  <b>김지원 <span class="en">Data Engineer</span></b>
+  <div class="scroll">
+   <a href="#pipeline">파이프라인</a><a href="#quality">정합성</a><a href="#cases">분석 사례</a><a href="#tools">현업 도구</a><a href="#ai">AI 활용</a><a href="#qa">업무 방식</a><a href="#before">이전 경력</a><a href="#contact">연락처</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero">
+ <img class="bg" src="bg.webp" alt="" fetchpriority="high">
+ <div class="wrap">
+  <div class="box">
+   <span class="chip">데이터 엔지니어 · 경력 3년 4개월</span>
+   <h1 style="margin-top:18px">광고·CRM 데이터를<br>매일 아침 <span class="holo">믿고 쓰는 숫자로</span></h1>
+   <p class="lead"><span class="br">광고 5개 매체, 소개 플랫폼, 자체 CRM, TM 데이터를 매일 새벽 자동으로 수집해 BigQuery에 적재하고, 가공 쿼리로 8개 클리닉의 지표를 만듭니다.</span><span class="br">숫자가 원천과 맞는지 검증하고, 마케터가 직접 쓰는 도구를 만듭니다.</span></p>
+   <div class="pills">
+    <div class="pill glass"><b class="holo">30h → 0</b><small>월 수작업 수집 시간</small></div>
+    <div class="pill glass"><b class="holo">62개</b><small>예약쿼리 자동 실행</small></div>
+    <div class="pill glass"><b class="holo">30분 → 1분</b><small>캠페인 매칭 1회</small></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section id="pipeline" class="band">
+ <div class="wrap">
+  <div class="head">
+   <span class="en">01 · Pipeline</span>
+   <h2>데이터 파이프라인: 수집부터 대시보드까지,<br>매일 새벽 자동으로</h2>
+   <p><span class="br">각 단계를 눌러 보세요. 아래 체험도 단계에 맞게 바뀝니다. 수집기는 단독으로 설계·개발·운영했고,</span><span class="br">가공 체인은 설계에 참여해 운영합니다(일부 쿼리는 공동 작성).</span></p>
+  </div>
+  <div class="flow">
+   <svg class="links" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#ffc6e5"/><stop offset=".5" stop-color="#dccbff"/><stop offset="1" stop-color="#c4e4ff"/></linearGradient></defs><path d="M100 12H900" stroke="url(#ln)" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M100 12H900" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/></svg>
+   <button class="node" data-k="0" aria-pressed="true"><span class="orb"><svg><use href="#i-src"/></svg></span><span><b>데이터 소스</b><small>광고 5개 매체 · 소개 플랫폼 · CRM · TM</small></span></button>
+   <button class="node" data-k="1" aria-pressed="false"><span class="orb"><svg><use href="#i-code"/></svg></span><span><b>수집기 10여 종</b><small>API · Selenium · RPA</small></span></button>
+   <button class="node" data-k="2" aria-pressed="false"><span class="orb"><svg><use href="#i-clock"/></svg></span><span><b>새벽 자동 배치</b><small>구글 클라우드</small></span></button>
+   <button class="node" data-k="3" aria-pressed="false"><span class="orb"><svg><use href="#i-db"/></svg></span><span><b>BigQuery 가공</b><small>예약쿼리 62개</small></span></button>
+   <button class="node" data-k="4" aria-pressed="false"><span class="orb"><svg><use href="#i-chart"/></svg></span><span><b>대시보드 · RAW 시트</b><small>매일 아침 갱신</small></span></button>
+  </div>
+  <div class="detail glass" id="detail" aria-live="polite"></div>
+  <div class="stepdemo glass" id="stepdemo" aria-live="polite"></div>
+  <div class="ba">
+   <div class="then glass"><span class="en">Before</span><span class="k">월 30시간 수작업</span>매체별 관리자 화면에서 직접 내려받기 · 클리닉마다 다른 가공 규칙</div>
+   <div class="now glass"><span class="en">After</span><span class="k">0시간 · 1시간 안에 가공 완료</span>하루 약 3만 행 · 10개 테이블 자동 적재</div>
+  </div>
+ </div>
+</section>
+
+<section id="quality" class="band">
+ <div class="wrap">
+  <div class="head"><span class="en">02 · Data quality</span><h2>데이터 정합성: 테스트를 통과해도 틀릴 수 있는 숫자를 찾습니다</h2>
+  <p>빈값·중복·행 수를 확인하는 규칙 테스트는 기본으로 하고, 그 테스트로는 잡히지 않는 문제를 찾아 고쳤습니다.</p></div>
+  <div class="vs">
+   <div class="glass them"><span class="en">Common</span><ul><li>빈값·중복·참조 무결성 테스트</li><li>행 수와 합계 비교</li><li>스키마 계약(data contract)</li></ul></div>
+   <div class="glass"><span class="en">+ 나만의 특별점</span><ul><li>같은 쿼리가 실행할 때마다 같은 답을 내는지</li><li>이름이 바뀌어도 집계가 이어지는지</li><li>두 대시보드 숫자가 왜 다른지 요인별로 쪼개기</li></ul></div>
+  </div>
+  <div class="methods">
+   <article class="method glass"><span class="en">Determinism</span><h3>실행마다 결과가 바뀌는 쿼리 고정</h3><p>같은 입력, 실행마다 다른 결과<br>원인: 정렬 동률 → 동률 고정 기준 추가</p><span class="k">두 번 실행 차이 163행 → 0행 · 쿼리 4개 교체, 체인 11개 재실행</span></article>
+   <article class="method glass"><span class="en">Rename tracking</span><h3>캠페인 이름이 바뀌어도 끊기지 않는 집계</h3><p>이름 변경 → 옛·새 이름으로 집계 분리<br>변경 이력 + 적용 기간 저장 → 새 이름으로 통일</p><span class="k">적용 후 옛 이름으로 남은 건 0건</span></article>
+   <article class="method glass"><span class="en">Gap decomposition</span><h3>두 대시보드 차이를 요인별로 분해</h3><p>같은 지표, 두 대시보드에서 2.54배 차이<br>내원율 정의·광고비 범위·예약률로 분해</p><span class="k">내원율 정의 약 71% · 광고비 범위 약 21%</span></article>
+   <article class="method glass"><span class="en">3-way check</span><h3>시트·BigQuery·경영 대시보드 3자 대조</h3><p>8개 센터 · 일자별 · 입력 열 단위 자동 대조<br>시트 수식 Python 재계산 → 원천 비교</p><span class="k">대시보드 오류 6건 발견·수정</span></article>
+   <article class="method glass"><span class="en">Time travel</span><h3>과거 시점으로 되돌려 원인 추적</h3><p>BigQuery 시간여행 → 과거 테이블 상태 조회<br>기록 없는 변화 → 일별 백업 36개로 복원</p><span class="k">예: 당일 취소 22% 확인</span></article>
+   <article class="method glass"><span class="en">Freshness gate</span><h3>데이터가 도착한 뒤에만 다음 단계 실행</h3><p>시간 기준 실행 → 빈 데이터 가공 위험<br>앞 단계 갱신 5분마다 확인 → 다음 수집</p><span class="k">최대 60분 대기, 넘으면 Slack 경고</span></article>
+  </div>
+  <div class="demo glass">
+   <div class="dh"><h3>직접 해보기: 실행할 때마다 결과가 바뀌는 쿼리</h3><span class="tag">예시 데이터</span></div>
+   <p class="note">한 고객이 같은 날 캠페인 X와 Y로 신청했습니다. 신청일만으로 정렬하면 둘이 동률이라, 실행할 때마다 예약이 X나 Y 중 아무 쪽에 붙을 수 있습니다. 테스트는 통과하지만 대시보드 숫자가 조금씩 흔들립니다.</p>
+   <label class="toggle"><input type="checkbox" id="tieFix"> 동률 고정 기준 적용</label>
+   <div class="dh" style="margin-top:8px"><button class="btn" id="tieRun">쿼리 실행</button><button class="btn ghost" id="tieReset">초기화</button></div>
+   <div class="runs" id="tieRuns"></div>
+   <p class="say" id="tieSay"></p>
+  </div>
+  <p class="note">그 밖에 이력서 기준 성과: 표준화 적용 전 4개 테이블 기존 데이터 변경 0건 확인, 두피센터 매출 23일 중 22일 외부 대시보드와 일치, 광고 획득 DB와 TM 유입 46건 차이 원인 규명.</p>
+ </div>
+</section>
+
+<section id="cases" class="band">
+ <div class="wrap">
+  <div class="head"><span class="en">03 · Analysis</span><h2>분석 사례: 경영 지표와 예산 판단에 쓰인 분석</h2></div>
+  <div class="cases">
+   <article class="case glass">
+    <span class="en">Case 1</span>
+    <h3>경영 대시보드의 내원단가가 2.54배 높게 보였던 이유</h3>
+    <div class="bar"><span>내원율 정의</span><i><b style="width:71%;background:var(--holo)"></b></i><span>71%</span></div>
+    <div class="bar"><span>광고비 범위 등</span><i><b style="width:21%;background:#c7bfe3"></b></i><span>21%</span></div>
+    <div class="bar"><span>예약률</span><i><b style="width:7%;background:#c7bfe3"></b></i><span>7%</span></div>
+    <div class="trail">
+     <div><em>상황</em><span>같은 주 같은 센터인데 경영 대시보드와 필드 대시보드의 내원단가가 2.54배, ROAS가 2배 넘게 달랐습니다.</span></div>
+     <div><em>분석</em><span>세 곳(경영 시트·필드 대시보드·BigQuery)을 같은 주로 맞춰 격차를 요인별로 분해했습니다.</span></div>
+     <div><em>결과</em><span>경영 입력의 내원 건수 정의를 바로잡아 46~50주를 보정(50주 ROAS 392% → 431%)하고, 필드 대시보드 계산 기준 수정을 개발 쪽에 요청했습니다.</span></div>
+    </div>
+   </article>
+   <article class="case glass">
+    <span class="en">Case 2</span>
+    <h3>예산을 2배로 늘렸지만, 단가만 올랐습니다</h3>
+    <div class="bar"><span>예약 효율 저하</span><i><b style="width:84%;background:var(--holo)"></b></i><span>84%</span></div>
+    <div class="bar"><span>그 외 단계</span><i><b style="width:16%;background:#c7bfe3"></b></i><span>16%</span></div>
+    <div class="trail">
+     <div><em>상황</em><span>한 센터의 퍼널 ROAS가 3개월 사이 약 3분의 1로 떨어졌습니다.</span></div>
+     <div><em>분석</em><span>광고 → DB → 예약 → 내원 → 결제를 6개월 추이로 분해하고, 광고 플랫폼의 노출·CPM과 대조했습니다.</span></div>
+     <div><em>결과</em><span>하락의 84%가 예약 효율 저하였고, 예산 2배 시점에 노출은 그대로 CPM만 2배였습니다. 증액이 단가만 올렸다는 근거를 제시했습니다.</span></div>
+    </div>
+   </article>
+  </div>
+  <div class="more">
+   <span>당일 취소 22% 확인 → 5일 이상 전 예약자 사전 콜 제안</span>
+   <span>지점별 유효율 47% vs 78% → 재신청·구환 제외 타겟 후보 정리</span>
+   <span>상품 그룹 간 내원단가 2.4배 → 예산 50% 감액·재배분안</span>
+   <span>동행 내원 vs 단독 내원 결제율 비교 (경영 요청)</span>
+  </div>
+ </div>
+</section>
+
+<section id="tools" class="band">
+ <div class="wrap">
+  <div class="head"><span class="en">04 · Tools</span><h2>현업 도구: 마케터가 직접 쓰는 도구 3가지</h2><p>세 가지 모두 단독으로 개발했습니다.</p></div>
+  <div class="tools" role="group" aria-label="도구 선택" style="margin-bottom:22px">
+   <button class="tool glass tbtn" data-t="0" aria-pressed="true"><span class="ic"><svg><use href="#i-tag"/></svg></span><span class="tt">캠페인·광고 이름 변경 등록</span><span class="td">이름 변경 → 데이터 갈라짐 문제 해결<br>마케터 직접 등록 → 수집기·가공 쿼리 자동 반영</span><span class="res">적용 후 옛 이름 집계 0건</span><span class="go">눌러서 체험 →</span></button>
+   <button class="tool glass tbtn" data-t="1" aria-pressed="false"><span class="ic"><svg><use href="#i-link"/></svg></span><span class="tt">캠페인-시술명 매칭 프로그램</span><span class="td">캠페인명·시술명 수작업 매칭 → 프로그램화<br>PyInstaller EXE 배포</span><span class="res">매칭 1회 30분 → 1분 · 마케터 4명 사용</span><span class="go">눌러서 체험 →</span></button>
+   <button class="tool glass tbtn" data-t="2" aria-pressed="false"><span class="ic"><svg><use href="#i-funnel"/></svg></span><span class="tt">소재별 광고 퍼널 페이지</span><span class="td">광고비 → 클릭 → 획득·유효 DB → 예약 → 내원 → ROAS<br>캠페인이 아닌 소재 단위로 연결 (Streamlit)</span><span class="res">8개 센터 · 매주 소재 예산 조정에 사용</span><span class="go">눌러서 체험 →</span></button>
+  </div>
+  <div class="tpanel" id="tool0">
+  <h3 style="font-size:24px;margin-bottom:6px">캠페인·광고 이름 변경 등록 프로그램</h3>
+  <p style="color:var(--soft);margin-bottom:18px"><span class="br">마케터가 캠페인·광고 이름을 바꾸면 데이터가 옛 이름과 새 이름으로 갈라져 대시보드에서 광고비·DB가 빠졌습니다.</span><span class="br">마케터가 직접 변경을 등록하면, 수집기와 가공 쿼리가 자동으로 새 이름에 이어 붙이도록 만들었습니다.</span></p>
+  <div class="vs">
+   <div class="glass"><span class="en">How it works</span><ul><li>마케터가 프로그램에서 변경 전·후 이름을 등록 (한 건 또는 엑셀 일괄)</li><li>BigQuery 이력 테이블에 등록일과 함께 저장</li><li>자동 감지된 변경과 합친 통합 뷰를 수집기·가공 쿼리가 참조</li><li>적용 기간 안의 옛 이름을 새 이름으로 통일</li></ul></div>
+   <div class="glass"><span class="en">Stack</span><ul><li>Python (tkinter) · PyInstaller로 EXE 배포</li><li>BigQuery 이력 테이블 + 통합 뷰</li><li>엑셀 양식 내려받기·업로드 (openpyxl)</li><li>결과: 적용 후 옛 이름으로 남은 건 0건</li></ul></div>
+  </div>
+  <div class="demo glass">
+   <div class="dh"><h3>직접 해보기: 이름 변경을 등록하면 집계가 어떻게 바뀔까?</h3><span class="tag">예시 데이터 · 실제 화면을 본뜬 체험판</span></div>
+   <div class="app">
+    <div class="win" role="group" aria-label="캠페인 이름 변경 등록 프로그램 체험판">
+     <div class="bar"><i></i><i></i><i></i><span style="margin-left:6px">캠페인·광고명 변경 등록</span></div>
+     <div class="body">
+      <fieldset><legend>한 건 등록</legend>
+       <label>매체 <select id="nmMedium"><option>메타</option><option>구글</option><option>틱톡</option></select></label>
+       <label>카테고리 <select id="nmCat"><option>캠페인</option><option>광고</option></select></label>
+       <label>변경 전 이름 <input id="nmBefore" value="상품A(RT)/메타/리타겟/담당자/20261125/지점1"></label>
+       <label>변경 후 이름 <input id="nmAfter" value="상품A/메타/리타겟/지점1/261125"></label>
+       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="msg">변경 날짜는 등록일로 자동 저장됩니다.</span><button class="pri" id="nmAdd">등록</button></div>
+      </fieldset>
+      <fieldset><legend>엑셀로 여러 건 등록</legend><div style="display:flex;gap:8px;flex-wrap:wrap"><button id="nmTpl">빈 양식 내려받기</button><button id="nmUp">엑셀 업로드</button></div></fieldset>
+      <div class="msg" id="nmMsg"></div>
+      <div class="tbl"><table><thead><tr><th>매체</th><th>카테고리</th><th>변경 전</th><th>변경 후</th><th>등록일</th></tr></thead><tbody id="nmList"></tbody></table></div>
+     </div>
+    </div>
+    <div class="effect glass">
+     <span class="en">대시보드 집계</span>
+     <h3 id="nmHead" style="margin:4px 0 10px">등록 전: 같은 캠페인이 두 줄로 갈라짐</h3>
+     <div class="tbl"><table><thead><tr><th>캠페인</th><th>시술 매칭</th><th>광고비</th><th>DB</th></tr></thead><tbody id="nmAgg"></tbody></table></div>
+     <p class="say" id="nmSay"></p>
+    </div>
+   </div>
+  </div>
+  <p class="note">실제 프로그램 화면에는 회사 캠페인 이름이 그대로 보여서, 같은 구성을 예시 데이터로 재현했습니다.</p>
+  </div>
+  <div class="tpanel" id="tool1" hidden>
+   <h3 style="font-size:24px;margin-bottom:6px">캠페인-시술명 매칭 프로그램</h3>
+   <p style="color:var(--soft);margin-bottom:18px"><span class="br">광고비와 DB는 캠페인 이름으로 들어오지만, 매출은 시술 기준이라 둘을 이어 주는 매칭표가 필요했습니다.</span><span class="br">새 캠페인이 생길 때마다 데이터 담당자가 손으로 매칭하던 일을, 마케터가 프로그램에서 직접 하도록 바꿨습니다.</span></p>
+   <div class="vs">
+    <div class="glass"><span class="en">How it works</span><ul><li>매칭이 안 된 캠페인을 자동으로 찾아 목록으로 보여줌</li><li>매체 관리, 이후 Streamlit 웹 버전으로 확장</li><li>엑셀 일괄 업로드·중복 등록 차단</li><li>저장하면 다음 가공부터 광고비·DB가 시술로 연결</li></ul></div>
+    <div class="glass"><span class="en">Stack</span><ul><li>Python · PyInstaller로 EXE 배포</li><li>BigQuery 매칭표</li><li>결과: 매칭 1회 30분 → 1분, 마케터 4명 사용</li></ul></div>
+   </div>
+   <div class="demo glass">
+    <div class="dh"><h3>직접 해보기: 매칭이 안 된 캠페인을 시술과 연결하기</h3><span class="tag">예시 데이터 · 실제 화면을 본뜬 체험판</span></div>
+    <div class="app">
+     <div class="win" role="group" aria-label="캠페인 시술 매칭 프로그램 체험판">
+      <div class="bar"><i></i><i></i><i></i><span style="margin-left:6px">캠페인 매칭</span></div>
+      <div class="body">
+       <div class="msg">매칭되지 않은 캠페인 3건을 찾았습니다.</div>
+       <div class="tbl"><table><thead><tr><th>매체</th><th>캠페인</th><th>시술</th></tr></thead><tbody id="mtRows"></tbody></table></div>
+       <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="mtAuto">예시로 채우기</button><button class="pri" id="mtSave">저장</button></div>
+       <div class="msg" id="mtMsg"></div>
+      </div>
+     </div>
+     <div class="effect glass">
+      <span class="en">대시보드 집계</span>
+      <h3 id="mtHead" style="margin:4px 0 10px"></h3>
+      <div class="tbl"><table><thead><tr><th>시술</th><th>광고비</th><th>DB</th></tr></thead><tbody id="mtAgg"></tbody></table></div>
+      <p class="say" id="mtSay"></p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="tpanel" id="tool2" hidden>
+   <h3 style="font-size:24px;margin-bottom:6px">소재별 광고 퍼널 페이지</h3>
+   <p style="color:var(--soft);margin-bottom:18px"><span class="br">광고 효율을 캠페인 단위로만 볼 수 있어, 소재별로 보려면 여러 데이터를 직접 이어 붙여야 했습니다.</span><span class="br">광고비부터 내원·ROAS까지 소재 단위로 연결한 페이지를 만들어, 마케터가 매주 예산 판단에 씁니다.</span></p>
+   <div class="vs">
+    <div class="glass"><span class="en">How it works</span><ul><li>광고 데이터(소재)와 DB·TM·예약·매출을 소재 단위로 연결</li><li>센터·기간·소재를 골라 퍼널과 단가를 한 화면에</li><li>DB 단가·유효 DB 단가·ROAS 비교</li></ul></div>
+    <div class="glass"><span class="en">Stack</span><ul><li>Python · Streamlit</li><li>BigQuery SQL</li><li>결과: 8개 센터, 매주 소재 예산 조정·저효율 소재 중단에 사용</li></ul></div>
+   </div>
+   <div class="demo glass">
+    <div class="dh"><h3>직접 해보기: 어떤 소재가 진짜 효율적일까?</h3><span class="tag">예시 숫자</span></div>
+    <p class="note">퍼널을 내원까지 이어 보면, DB 단가가 가장 낮은 소재와 실제 효율이 가장 좋은 소재가 다를 수 있습니다. 소재를 바꿔 보세요.</p>
+    <div class="seg" role="group" aria-label="소재 선택"><button data-i="0" aria-pressed="true">소재 A</button><button data-i="1" aria-pressed="false">소재 B</button><button data-i="2" aria-pressed="false">소재 C</button></div>
+    <div class="funnel" id="funnel"></div>
+    <div class="kpis" id="kpis"></div>
+    <p class="say" id="funnelSay"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="ai" class="band">
+ <div class="wrap">
+  <div class="head"><span class="en">05 · AI</span><h2>AI 활용: 에이전트에게 맡기고, 검증 단계는 직접 설계합니다</h2>
+  <p><span class="br">요즘 데이터 엔지니어링에서는 AI 에이전트가 파이프라인을 만들고 고치는 일이 늘었지만,</span><span class="br">AI가 만든 결과를 믿는 개발자는 여전히 소수입니다.</span><span class="br">저는 Claude Code를 개발·검증·문서화 전 과정에 쓰되,</span><span class="br">AI 결과가 운영에 들어가기 전에 반드시 통과해야 하는 검증 단계를 직접 만들어 둡니다.</span></p></div>
+  <div class="methods">
+   <article class="method glass"><span class="en">Map the system</span><h3>파이프라인 전체를 읽고 의존 구조 자동 정리</h3><p>예약쿼리 62개·테이블 383개의 SQL을 읽기 전용으로 받아 서로 참조하는 관계를 그래프로 만들었습니다. 순서 위반이 없는지 확인하고, 실행기를 센터 안은 순서대로·센터 간은 병렬로 돌도록 바꿨습니다.</p><span class="k">의존 67개 · 5단계 · 순서 위반 0</span></article>
+   <article class="method glass"><span class="en">Verify, then ship</span><h3>AI가 만든 수정안은 두 번 실행해 비교</h3><p>AI와 함께 쓴 쿼리 수정안은 기존 결과와 행 단위로 비교하고, 같은 쿼리를 두 번 실행해 결과가 같은지 확인한 뒤에만 운영에 반영합니다. 바꾸기 전 원본은 항상 백업합니다.</p><span class="k">조용히 틀린 결과를 막는 자기 점검 루프</span></article>
+   <article class="method glass"><span class="en">Automate the routine</span><h3>반복 리포트와 기록을 에이전트로 자동화</h3><p>2일 주기 광고 리포트와 주간 리포트를 예약 작업으로 자동 생성하고, 다음 회차에 앞 회차 판단이 맞았는지 다시 확인해 틀리면 정정합니다. 로직이 바뀌면 데이터 흐름 문서도 바로 갱신합니다.</p><span class="k">사람은 판단과 승인에 집중</span></article>
+  </div>
+ </div>
+</section>
+
+<section id="qa" class="band">
+ <div class="wrap">
+  <div class="head"><span class="en">06 · How I work</span><h2>업무 방식 Q&amp;A</h2></div>
+  <div class="qa">
+   <details class="glass" open><summary><span class="en">Q.</span>새벽 수집이 실패하면 어떻게 되나요?</summary>
+    <p>수집은 PC가 꺼져 있어도 돌도록 구글 클라우드로 옮겼습니다. Cloud Scheduler가 매일 새벽 Workflows를 실행하고, 각 수집기는 Cloud Run Job으로 정해진 순서대로 돕니다. 실패하면 자동으로 두 번까지 다시 시도하고, 결과는 Slack으로 바로 받습니다.<br><br>사내망에서만 접근되는 소스는 PC에서 먼저 수집하고, 클라우드는 그 데이터가 오늘 갱신됐는지 5분마다 확인한 뒤(최대 60분) 다음 수집을 시작합니다. 월 단위로 삭제 후 다시 적재하는 방식이라 몇 번을 재실행해도 데이터가 중복되지 않습니다.</p></details>
+   <details class="glass"><summary><span class="en">Q.</span>대시보드 숫자는 어떻게 검증하나요?</summary>
+    <p>시트 수식을 Python으로 재현해 BigQuery 원천과 대조하고, 로직을 바꿀 때는 드라이런으로 기존 테이블과 행 단위로 비교합니다. 이 과정에서 매출 누락, 광고비 2배 적재 같은 오류를 찾아 수정했습니다.<br><br>숫자만으로는 알 수 없는 부분도 있어서, 현업 근무자·퍼포먼스 마케터·크리에이터와 정기적으로 만나 그들이 실제로 체감하는 흐름과 데이터를 맞춰 봅니다. "요즘 예약이 줄었다"는 체감과 데이터가 다르면, 그 차이에서 집계 누락이나 정의 차이를 찾는 경우가 많습니다.</p></details>
+   <details class="glass"><summary><span class="en">Q.</span>경영학 전공인데 왜 데이터 엔지니어인가요?</summary>
+    <p>경영학 전공 수업 중 '비즈니스 프로그래밍'에서 Python을 처음 배웠습니다. 엑셀로 손으로 하던 일을 코드 몇 줄로 처리하는 걸 보고 "데이터를 이렇게도 다룰 수 있구나"라는 데 흥미를 느꼈고, 이어서 SQL을 배우며 데이터 엔지니어로 커리어를 만들어 왔습니다.<br><br>데이터 기반 의사결정이 기업 성과를 바꾼다는 점은 전공에서 배웠고, 지금은 그 의사결정에 쓰이는 숫자를 만드는 일을 하고 있습니다.</p></details>
+  </div>
+ </div>
+</section>
+
+<section id="before" class="band">
+ <div class="wrap">
+  <div class="head"><span class="en">07 · Before</span><h2>이전 경력: 데이터 솔루션 기업 · DBA, Python 개발자</h2><p>2022.12 – 2025.01</p></div>
+  <div class="prev">
+   <div class="pc glass"><h3>네이버 쇼핑 데이터 수집 자동화</h3><p>매주 수작업으로 하던 수집·정제를 Python 크롤링 자동화로 전환하고, MySQL·MariaDB 구조와 쿼리를 최적화했습니다.</p><b class="k holo">월 약 60시간 절감</b></div>
+   <div class="pc glass"><h3>이베이재팬 정기 데이터 공급</h3><p>요청 항목·형식에 맞춘 수집·정제·검증 체계를 구축해 정기 데이터 공급 계약 체결에 기여했습니다.</p><b class="k holo">한 달 주기 · 16개 브랜드</b></div>
+  </div>
+ </div>
+</section>
+
+<footer id="contact" class="band">
+ <div class="wrap">
+  <span class="en" style="font-size:22px">Contact</span>
+  <h2 style="margin-top:6px">흩어진 데이터를, 결정할 수 있는 숫자로 만들겠습니다</h2>
+  <div class="links">
+   <a href="tel:01033978758"><svg><use href="#i-phone"/></svg>010-3397-8758</a>
+   <a href="mailto:fresh04502@naver.com"><svg><use href="#i-mail"/></svg>fresh04502@naver.com</a>
+  </div>
+  <p class="note">회사명, 환자·직원 정보, 매출 금액은 포함하지 않았습니다. 체험의 데이터는 예시이고, 성과 숫자는 이력서와 업무 기록 기준입니다.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const fmt=n=>n.toLocaleString('ko-KR');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const nav=$('#nav');const onScroll=()=>nav.classList.toggle('on',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* 반짝이 입자 */
+const cv=$('#dust'),ctx=cv.getContext('2d');
+let W=0,H=0,dots=[];
+const size=()=>{const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);
+ dots=Array.from({length:Math.round(W*H/14000)},()=>({x:Math.random()*W,y:Math.random()*H,s:Math.random()*1.7+.5,p:Math.random()*6.28,v:Math.random()*.2+.04,c:['#ffffff','#ffd6ec','#e2d4ff','#cfe8ff','#ffe9bf'][Math.floor(Math.random()*5)]}));};
+const draw=t=>{ctx.clearRect(0,0,W,H);for(const d of dots){const a=still?.7:(Math.sin(t/900+d.p)+1)/2;ctx.globalAlpha=.2+a*.8;ctx.fillStyle=d.c;
+  if(d.s>1.8){const k=d.s*2.6;ctx.beginPath();ctx.moveTo(d.x,d.y-k);ctx.quadraticCurveTo(d.x,d.y,d.x+k,d.y);ctx.quadraticCurveTo(d.x,d.y,d.x,d.y+k);ctx.quadraticCurveTo(d.x,d.y,d.x-k,d.y);ctx.quadraticCurveTo(d.x,d.y,d.x,d.y-k);ctx.fill();}
+  else{ctx.beginPath();ctx.arc(d.x,d.y,d.s,0,6.28);ctx.fill();}
+  if(!still){d.y-=d.v;if(d.y<-10){d.y=H+10;d.x=Math.random()*W;}}}
+ ctx.globalAlpha=1;if(!still)requestAnimationFrame(draw);};
+addEventListener('resize',()=>{size();if(still)draw(0);});size();requestAnimationFrame(draw);
+
+/* 파이프라인 단계 설명 */
+const st=[
+ {t:'데이터 소스',p:['광고 5개 매체(메타·구글·틱톡·강남언니·바비톡), 소개 플랫폼, 자체 CRM, TM 데이터가 각기 다른 방식으로 흩어져 있었습니다.'],l:['담당자가 매달 30시간씩 직접 수집','일부는 API 없이 화면에서만 확인 가능','8개 클리닉이 서로 다른 CRM 사용']},
+ {t:'수집기 10여 종',p:['소스 특성에 맞춰 API 수집과 화면 기반 수집을 나눠 개발했습니다.','설계·개발·운영 모두 단독으로 담당합니다.'],l:['API 연동','Selenium·RPA 화면 기반 수집','Python']},
+ {t:'새벽 자동 배치',p:['사람 손 없이 매일 새벽 모든 소스를 수집합니다.','월 단위로 삭제 후 다시 적재해 재실행해도 중복이 생기지 않습니다.'],l:['구글 클라우드: Cloud Scheduler → Workflows → Cloud Run Jobs','실패 시 자동 재시도 2회, Slack 알림','앞 단계 데이터 도착을 확인한 뒤 다음 수집 시작']},
+ {t:'BigQuery 가공',p:['의존성 순서대로 예약쿼리 62개를 체인으로 묶어,','8개 클리닉을 같은 구조로 통합했습니다.'],l:['최초결제 → 예약 정제 → 매출 → 상담 → 합본','SQL에서 의존 관계를 자동 계산해 센터 간 병렬 실행','하루 약 3만 행 · 10개 테이블']},
+ {t:'대시보드 · RAW 시트',p:['수집부터 최종 가공까지 1시간 안에 끝나,','매일 아침 대시보드와 센터별 RAW 시트가 자동 갱신됩니다.'],l:['8개 클리닉 동일 구조','Google Sheets (Connected Sheets)','시트 새로고침도 클라우드 작업으로 매시간, 실패 시 Slack 알림']}
+];
+
+/* 단계별 체험 */
+const demos=[
+ {h:'체험: 형식이 제각각인 데이터를 하나의 표로',html:`<p class="note">같은 날 같은 광고비라도 소스마다 이름·단위·날짜 형식이 다릅니다. (예시 데이터)</p>
+  <div class="src3"><div><b>메타 API (JSON)</b><pre>{"campaign_name": "상품A_리타겟",
+ "spend": "120000",
+ "date_start": "2026-12-01"}</pre></div><div><b>구글 API (JSON)</b><pre>{"campaign": "상품B_검색",
+ "cost_micros": 85000000,
+ "segments.date": "20261201"}</pre></div><div><b>화면 수집 (표)</b><pre>일자 | 캠페인 | 소진
+12/01 | 상품C_앱 | 45,000원</pre></div></div>
+  <div class="dh" style="margin-top:14px"><button class="btn" id="d0btn">통합 스키마로 변환</button></div><div id="d0out"></div>`,
+  init(){$('#d0btn').onclick=()=>{$('#d0out').innerHTML=`<div class="tbl" style="margin-top:14px"><table><thead><tr><th>날짜</th><th>매체</th><th>캠페인</th><th>광고비</th></tr></thead><tbody><tr><td>2026-12-01</td><td>메타</td><td>상품A_리타겟</td><td>120,000원</td></tr><tr><td>2026-12-01</td><td>구글</td><td>상품B_검색</td><td>85,000원</td></tr><tr><td>2026-12-01</td><td>강남언니</td><td>상품C_앱</td><td>45,000원</td></tr></tbody></table></div><p class="say">문자 숫자·마이크로 단위·'원' 표기·세 가지 날짜 형식을 하나의 규칙으로 맞춰야 매체끼리 비교할 수 있습니다.</p>`;};}},
+ {h:'체험: 소스에 따라 수집 방식이 달라집니다',html:`<p class="note">수집할 소스를 고르고 실행해 보세요. (예시 로그)</p>
+  <div class="dh"><select class="sel" id="d1sel" aria-label="수집 소스"><option value="0">메타 광고 (API)</option><option value="1">소개 플랫폼 (화면 · Selenium)</option><option value="2">CRM 엑셀 (화면 인식 RPA)</option></select><button class="btn" id="d1btn">수집기 실행</button></div><div class="log" id="d1log"></div>`,
+  init(){const L=[['API 인증 토큰 확인','광고 계정 8개 조회','일자·캠페인·광고 단위 성과 요청','응답 JSON 2,140행 정리','<ok>BigQuery 적재 완료 (이번 달 삭제 후 재적재)'],['브라우저 열기 · 관리자 로그인','기간 선택 후 상담 목록 화면 열기','표 읽기 (페이지 12장)','<warn>화면 구조 변경 감지 시 Slack 알림','<ok>BigQuery 적재 완료 (이번 달 삭제 후 재적재)'],['CRM 프로그램 실행 · 로그인','화면 인식으로 수납조회 메뉴 이동','엑셀 4종 내려받기','수납 1차+2차 합산, 행 수 불일치 시 중단','<ok>BigQuery 적재 완료 (이번 달 삭제 후 재적재)']];
+   let tm=[];$('#d1btn').onclick=()=>{tm.forEach(clearTimeout);tm=[];const box=$('#d1log');box.innerHTML='';const lines=L[+$('#d1sel').value];
+    lines.forEach((x,i)=>{const f=()=>{const cls=x.startsWith('<ok>')?'ok':x.startsWith('<warn>')?'warn':'';const txt=x.replace(/^<\w+>/,'');box.insertAdjacentHTML('beforeend',`<div class="${cls}">[${String(i+1).padStart(2,'0')}] ${esc(txt)}</div>`);};still?f():tm.push(setTimeout(f,i*450));});};}},
+ {h:'체험: 재실행해도 중복이 생기지 않는 적재 방식',html:`<p class="note">수집이 실패하면 자동으로 다시 실행됩니다. 단순히 이어 붙이면(append) 재실행할 때마다 행이 중복되지만, 월 단위로 삭제 후 다시 적재하면 몇 번을 실행해도 결과가 같습니다. 제 수집기는 오른쪽 방식입니다. (예시 숫자)</p>
+  <div class="tables"><div class="tb bad"><b>append 적재</b><div class="rowsbox" id="rowsA"></div><span class="cnt" id="cntA">0</span> 행</div><div class="tb"><b>월 단위 삭제 후 재적재</b><div class="rowsbox" id="rowsB"></div><span class="cnt holo" id="cntB">0</span> 행</div></div>
+  <div class="dh" style="margin-top:14px"><button class="btn" id="runBatch">배치 실행</button><button class="btn ghost" id="resetBatch">초기화</button></div><p class="say" id="batchSay"></p>`,
+  init(){const M=12;let runs=0;const rh=n=>Array.from({length:Math.min(n,60)},()=>'<i></i>').join('');
+   const dr=()=>{const a=M*runs,b=runs?M:0;$('#cntA').textContent=fmt(a);$('#cntB').textContent=fmt(b);$('#rowsA').innerHTML=rh(a);$('#rowsB').innerHTML=rh(b);
+    $('#batchSay').textContent=runs===0?'배치를 실행해 보세요. 이번 달 원천 데이터는 12행입니다.':runs===1?'첫 실행은 두 방식 모두 12행입니다. 실패로 다시 실행됐다고 가정하고 한 번 더 눌러 보세요.':`${runs}번 실행했습니다. append는 ${fmt(a)}행으로 ${runs}배가 됐고, 월 단위 재적재는 그대로 12행입니다. 재실행해도 지표가 부풀지 않습니다.`;};
+   $('#runBatch').onclick=()=>{runs++;dr();};$('#resetBatch').onclick=()=>{runs=0;dr();};dr();}},
+ {h:'체험: 가공 쿼리를 순서 없이 돌리면?',html:`<p class="note">각 쿼리는 앞 쿼리가 만든 테이블을 읽습니다. 순서가 어긋나면 어제 데이터로 가공됩니다. (예시)</p>
+  <div class="chain" id="chain"></div><div class="dh" style="margin-top:14px"><button class="btn" id="d3ok">의존 순서대로 실행</button><button class="btn ghost" id="d3bad">순서 무시하고 동시에 실행</button></div><p class="say" id="d3say"></p>`,
+  init(){const N=['최초결제','예약 정제','매출','상담','합본'];const box=$('#chain');let tm=[];
+   const reset=()=>{tm.forEach(clearTimeout);tm=[];box.innerHTML=N.map(n=>`<div>${n}<small>대기</small></div>`).join('');};
+   const set=(i,cls,t)=>{const d=box.children[i];d.className=cls;d.querySelector('small').textContent=t;};
+   $('#d3ok').onclick=()=>{reset();N.forEach((n,i)=>{const f=()=>set(i,'done','오늘 데이터 사용');still?f():tm.push(setTimeout(f,i*380));});$('#d3say').textContent='앞 쿼리가 끝난 뒤 다음 쿼리가 시작되어, 모든 단계가 오늘 데이터로 만들어졌습니다. 실제로는 SQL에서 참조 관계를 자동으로 계산해 센터 안은 순서대로, 센터끼리는 병렬로 실행합니다.';};
+   $('#d3bad').onclick=()=>{reset();const r=[['done','오늘 데이터 사용'],['done','오늘 데이터 사용'],['stale','어제 예약 정제를 읽음'],['stale','어제 매출을 읽음'],['stale','섞인 데이터로 합본']];r.forEach(([c,t],i)=>{const f=()=>set(i,c,t);still?f():tm.push(setTimeout(f,120));});$('#d3say').textContent='매출 쿼리가 예약 정제보다 먼저 끝나 어제 데이터를 읽었습니다. 오류는 나지 않지만 대시보드 숫자가 하루씩 어긋납니다.';};
+   reset();$('#d3say').textContent='두 버튼을 눌러 비교해 보세요.';}},
+ {h:'체험: 대시보드 숫자를 원천과 대조하기',html:`<p class="note">대시보드 열만 보면 이상한 점이 보이지 않습니다. 실제로 찾았던 오류 유형을 예시 숫자로 재현했습니다.</p>
+  <div class="tbl"><table><thead><tr><th>날짜</th><th>대시보드 광고비</th><th>원천 광고비</th><th>결과</th></tr></thead><tbody id="chkBody"></tbody></table></div>
+  <div class="dh" style="margin-top:14px"><button class="btn" id="runCheck">원천과 대조</button></div><p class="say" id="checkSay"></p>`,
+  init(){const rows=[{d:'1일',a:320000,b:320000},{d:'2일',a:298000,b:298000},{d:'3일',a:612000,b:306000,why:'광고비 2배 적재'},{d:'4일',a:0,b:315000,why:'행 한도로 최신 데이터 잘림'},{d:'5일',a:301000,b:301000}];let c=false;
+   const dr=()=>{$('#chkBody').innerHTML=rows.map(r=>{const bad=c&&r.a!==r.b;return `<tr class="${c?(bad?'miss':'ok'):''}"><td>${r.d}</td><td>${fmt(r.a)}원</td><td>${c?fmt(r.b)+'원':'?'}</td><td>${c?(bad?`불일치<span class="why">${esc(r.why)}</span>`:'일치'):'대조 전'}</td></tr>`}).join('');
+    $('#checkSay').textContent=c?'5일 중 2일이 원천과 다릅니다. 3일은 광고비가 2배로 적재돼 ROAS가 절반으로 보이고, 4일은 행 한도 때문에 0으로 보입니다. 실제로 이런 오류를 찾아 수정했습니다.':'아직 대조 전입니다. 대시보드 열만 보면 모두 정상처럼 보입니다.';$('#runCheck').textContent=c?'다시 가리기':'원천과 대조';};
+   $('#runCheck').onclick=()=>{c=!c;dr();};dr();}}
+];
+const show=k=>{const s=st[k];
+ $('#detail').innerHTML=`<div><span class="en">Step ${k+1}</span><h3>${esc(s.t)}</h3><p>${s.p.map(x=>`<span class="br">${esc(x)}</span>`).join('')}</p></div><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+ const d=demos[k];$('#stepdemo').innerHTML=`<div class="dh"><h3>${esc(d.h)}</h3><span class="tag">Step ${k+1} 체험</span></div>${d.html}`;d.init();
+ document.querySelectorAll('.node').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k?'true':'false'));};
+document.querySelectorAll('.node').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.k)));
+show(0);
+
+/* 동률 데모 */
+let tieRuns=[];
+const drawTie=()=>{$('#tieRuns').innerHTML=tieRuns.map((r,i)=>`<span class="${r==='X'?'x':'y'}">${i+1}회차 → 캠페인 ${r}</span>`).join('');
+ const xs=tieRuns.filter(r=>r==='X').length,ys=tieRuns.length-xs;
+ $('#tieSay').textContent=tieRuns.length===0?'쿼리를 여러 번 실행해 보세요.':(xs&&ys?`같은 입력인데 X ${xs}번, Y ${ys}번으로 결과가 갈렸습니다. 실제로 두 번 실행하면 163행이 달랐습니다.`:(fix()?`동률 고정 기준(행 전체 값으로 마지막 정렬)을 넣어 ${tieRuns.length}번 모두 같은 결과입니다. 실제로도 차이가 0행이 됐습니다.`:`아직은 같은 결과지만, 몇 번 더 눌러 보세요.`));};
+const fix=()=>$('#tieFix').checked;
+$('#tieRun').addEventListener('click',()=>{tieRuns.push(fix()?'X':(Math.random()<.5?'X':'Y'));if(tieRuns.length>12)tieRuns.shift();drawTie();});
+$('#tieReset').addEventListener('click',()=>{tieRuns=[];drawTie();});
+$('#tieFix').addEventListener('change',()=>{tieRuns=[];drawTie();});
+drawTie();
+
+/* 이름 변경 등록 체험판 */
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+let reg=[];
+const drawNm=()=>{$('#nmList').innerHTML=reg.length?reg.map(r=>`<tr><td>${esc(r.m)}</td><td>${esc(r.c)}</td><td>${esc(r.b)}</td><td>${esc(r.a)}</td><td>${r.d}</td></tr>`).join(''):'<tr><td colspan="5" style="color:#6a6390">등록 내역이 없습니다.</td></tr>';
+ const done=reg.length>0,a=reg[reg.length-1];
+ const oldN=$('#nmBefore').value.trim()||'변경 전 이름',newN=$('#nmAfter').value.trim()||'변경 후 이름';
+ if(!done){$('#nmHead').textContent='등록 전: 같은 캠페인이 두 줄로 갈라짐';
+  $('#nmAgg').innerHTML=`<tr><td>${esc(oldN)}</td><td>상품A</td><td>1,240,000원</td><td>11</td></tr><tr class="miss"><td>${esc(newN)}</td><td>미등록</td><td>2,180,000원</td><td>23</td></tr>`;
+  $('#nmSay').textContent='이름이 바뀐 뒤 들어온 광고비·DB는 시술과 연결되지 않아 대시보드의 상품A 실적에서 빠집니다.';}
+ else{$('#nmHead').textContent='등록 후: 새 이름으로 하나로 이어짐';
+  $('#nmAgg').innerHTML=`<tr class="ok"><td>${esc(a.a)}</td><td>상품A</td><td>3,420,000원</td><td>34</td></tr>`;
+  $('#nmSay').textContent='다음 수집 때 적용 기간 안의 옛 이름이 새 이름으로 통일되고, 광고비·DB가 상품A로 합쳐집니다.';}};
+$('#nmAdd').addEventListener('click',()=>{const b=$('#nmBefore').value.trim(),a=$('#nmAfter').value.trim();
+ if(!b||!a){$('#nmMsg').textContent='변경 전·후 이름을 모두 입력해 주세요.';return;}
+ if(b===a){$('#nmMsg').textContent='변경 전과 후 이름이 같습니다.';return;}
+ if(reg.some(r=>r.b===b&&r.a===a)){$('#nmMsg').textContent='이미 등록된 변경입니다.';return;}
+ reg.push({m:$('#nmMedium').value,c:$('#nmCat').value,b,a,d:today()});$('#nmMsg').textContent='1건 등록했습니다.';drawNm();});
+['#nmTpl','#nmUp'].forEach(id=>$(id).addEventListener('click',()=>{$('#nmMsg').textContent='체험판에서는 엑셀 기능이 동작하지 않습니다. 실제 프로그램은 양식을 내려받아 여러 건을 한 번에 올릴 수 있습니다.';}));
+['#nmBefore','#nmAfter'].forEach(id=>$(id).addEventListener('input',()=>{if(!reg.length)drawNm();}));
+drawNm();
+/* 현업 도구 선택 */
+const showTool=t=>{document.querySelectorAll('.tpanel').forEach(p=>{p.hidden=p.id!=='tool'+t;});
+ document.querySelectorAll('.tbtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==t?'true':'false'));};
+document.querySelectorAll('.tbtn').forEach(b=>b.addEventListener('click',()=>showTool(+b.dataset.t)));
+
+/* 매칭 체험판 */
+const TR=['롱래스팅','브라질리언 제모','체외충격파'];
+const camps=[{m:'메타',c:'눈썹롱래스팅/메타/리타겟/지점1/261125',k:0,cost:840000,db:21},{m:'구글',c:'브라질리언/구글/검색/지점1/261201',k:1,cost:510000,db:9},{m:'틱톡',c:'충격파_통증/틱톡/신규/지점2/261130',k:2,cost:390000,db:12}];
+let pick=[-1,-1,-1],saved=false;
+const drawMt=()=>{$('#mtRows').innerHTML=camps.map((x,i)=>`<tr><td>${x.m}</td><td>${esc(x.c)}</td><td><select class="mt" data-i="${i}" aria-label="시술 선택"><option value="-1">선택</option>${TR.map((t,j)=>`<option value="${j}"${pick[i]===j?' selected':''}>${t}</option>`).join('')}</select></td></tr>`).join('');
+ document.querySelectorAll('select.mt').forEach(s=>s.addEventListener('change',()=>{pick[+s.dataset.i]=+s.value;saved=false;drawMtAgg();}));drawMtAgg();};
+const drawMtAgg=()=>{if(!saved){$('#mtHead').textContent='저장 전: 시술 없는 광고비';
+  const tot=camps.reduce((a,x)=>a+x.cost,0),db=camps.reduce((a,x)=>a+x.db,0);
+  $('#mtAgg').innerHTML=TR.map(t=>`<tr><td>${t}</td><td>0원</td><td>0</td></tr>`).join('')+`<tr class="miss"><td>시술 미매칭</td><td>${fmt(tot)}원</td><td>${db}</td></tr>`;
+  $('#mtSay').textContent='매칭이 안 된 캠페인의 광고비와 DB는 어느 시술에도 잡히지 않아, 시술별 대시보드에서 빠집니다.';return;}
+ $('#mtHead').textContent='저장 후: 시술별로 연결됨';
+ $('#mtAgg').innerHTML=TR.map((t,j)=>{const xs=camps.filter((x,i)=>pick[i]===j);return `<tr class="ok"><td>${t}</td><td>${fmt(xs.reduce((a,x)=>a+x.cost,0))}원</td><td>${xs.reduce((a,x)=>a+x.db,0)}</td></tr>`;}).join('');
+ $('#mtSay').textContent='다음 가공부터 광고비·DB가 시술로 연결돼 대시보드에 반영됩니다. 손으로 하면 30분 걸리던 일이 1분이면 끝납니다.';};
+$('#mtAuto').addEventListener('click',()=>{pick=camps.map(x=>x.k);saved=false;$('#mtMsg').textContent='예시 시술을 골라 두었습니다. 확인 후 저장하세요.';drawMt();});
+$('#mtSave').addEventListener('click',()=>{if(pick.some(v=>v<0)){$('#mtMsg').textContent='시술을 고르지 않은 캠페인이 있습니다.';return;}saved=true;$('#mtMsg').textContent='3건 저장했습니다. 같은 캠페인을 두 번 등록하면 중복으로 막습니다.';drawMtAgg();});
+drawMt();
+
+/* 소재 퍼널 체험 */
+const ads=[{spend:1000000,click:2000,db:100,valid:80,res:40,visit:30,rev:1800000},{spend:1000000,click:3500,db:150,valid:90,res:30,visit:18,rev:900000},{spend:600000,click:900,db:40,valid:36,res:24,visit:20,rev:1500000}];
+const fsteps=[['클릭','click'],['획득 DB','db'],['유효 DB','valid'],['예약','res'],['내원','visit']];
+const sayF=['DB 단가는 중간이지만 내원까지 고르게 이어지는 안정적인 소재입니다.','클릭과 DB가 가장 많고 DB 단가도 가장 낮습니다. 하지만 유효·예약·내원으로 갈수록 크게 줄어 ROAS가 가장 낮습니다.','DB는 적지만 대부분 유효하고 내원까지 이어져 ROAS가 가장 높습니다. DB 단가만 봤다면 놓쳤을 소재입니다.'];
+const drawF=i=>{const a=ads[i];
+ $('#funnel').innerHTML=fsteps.map(([l,k])=>`<div class="fr"><span>${l}</span><i><b style="width:${Math.max(3,a[k]/a.click*100)}%"></b></i><span>${fmt(a[k])}</span></div>`).join('');
+ $('#kpis').innerHTML=`<div class="kpi"><b>${fmt(Math.round(a.spend/a.db))}원</b><small>DB 단가</small></div><div class="kpi"><b>${fmt(Math.round(a.spend/a.valid))}원</b><small>유효 DB 단가</small></div><div class="kpi"><b>${Math.round(a.rev/a.spend*100)}%</b><small>ROAS</small></div>`;
+ $('#funnelSay').textContent=sayF[i];
+ document.querySelectorAll('#tool2 .seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i?'true':'false'));};
+document.querySelectorAll('#tool2 .seg button').forEach(b=>b.addEventListener('click',()=>drawF(+b.dataset.i)));
+drawF(0);
+}
+</script>
+</body>
+</html>
